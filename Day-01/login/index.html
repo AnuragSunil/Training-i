@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body{
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+
+
+.login-box{
+    width: 300px;
+}
+
+input{
+    width: 100%;
+    height: 30px;
+    box-sizing: border-box;
+}
+
+button{
+    width: 100%;
+    height: 35px;
+    background-color: blue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+p{
+    margin-bottom: 5px;
+}
+    </style>
+
+    <script>
+        // Function that runs when the button is clicked
+        function login() {
+
+            // Get values from each input box
+            let firstName = document.getElementById("fname").value;
+            let lastName = document.getElementById("lname").value;
+            let email = document.getElementById("email").value;
+            let dob = document.getElementById("dob").value;
+            console.log(firstName,lastName,email,dob);
+            
+
+            // Display the values in the paragraph below
+            document.getElementById("output").innerHTML =
+                "<b>First Name:</b> " + firstName + "<br>" +
+                "<b>Last Name:</b> " + lastName + "<br>" +
+                "<b>Email:</b> " + email + "<br>" +
+                "<b>Date of Birth:</b> " + dob;
+        }
+    </script>
+</head>
+
+<body>
+
+    
+
+    <div style="margin-left: auto; margin-right: auto;width: 300px;margin-top: auto;">
+        <h1>Login Page</h1>
+        <p>First Name</p>
+        <input placeholder="FIrst Name" type="text" id="fname">
+
+        <p>Last Name</p>
+        <input placeholder="Last Name" type="text" id="lname">
+
+        <p>Email</p>
+        <input placeholder="Email" type="email" id="email">
+
+        <p>Date of Birth</p>
+        <input  type="date" id="dob">
+        <p>Password</p>
+        <input placeholder="Password" type="password" name="" id="">
+
+        <br><br>
+
+        <button onclick="login()">Open Sim Sim</button>
+    </div>
+
+    <hr>
+    <p id="output"></p>
+
+</body>
+</html>
