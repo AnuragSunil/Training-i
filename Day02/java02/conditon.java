@@ -55,8 +55,8 @@ public class conditon {
         //         sum += arr[i];
         //     }
         // }
-        // System.out.println(" "+min+" "+max+" "+sum+" "+sum/5);
 
+        // System.out.println(" "+min+" "+max+" "+sum+" "+sum/5);
         int limit = 50;
         int count =0;
 
@@ -69,12 +69,13 @@ public class conditon {
                 }
             }
             if(isPrime){
-                System.out.println(i);
+                System.out.print(i+" ");
                 count++;
             }
             
 
         }
+        System.out.println();
         System.out.println("No of Primes"+count);
 
     }
