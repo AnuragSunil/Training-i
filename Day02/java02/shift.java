@@ -45,7 +45,6 @@ public class shift{
         // // Put the first element at the end
         // arr[arr.length - 1] = first;
 
-        // // Print the array
         
         //     n-=1;
         // }
