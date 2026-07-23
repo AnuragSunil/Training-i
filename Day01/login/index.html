@@ -1,90 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Page</title>
+
     <style>
+
         body{
-    margin: 0;
-    font-family: Arial, sans-serif;
-}
+            margin:0;
+            font-family:Arial,sans-serif;
+        }
 
+        .login-box{
+            width:300px;
+            margin:auto;
+            margin-top:50px;
+        }
 
+        input{
+            width:100%;
+            height:35px;
+            box-sizing:border-box;
+        }
 
-.login-box{
-    width: 300px;
-}
+        button{
+            width:100%;
+            height:40px;
+            background:blue;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
 
-input{
-    width: 100%;
-    height: 30px;
-    box-sizing: border-box;
-}
+        p{
+            margin-bottom:5px;
+        }
 
-button{
-    width: 100%;
-    height: 35px;
-    background-color: blue;
-    color: white;
-    border: none;
-    border-radius: 5px;
-}
-
-p{
-    margin-bottom: 5px;
-}
     </style>
 
-    <script>
-        // Function that runs when the button is clicked
-        function login() {
-
-            // Get values from each input box
-            let firstName = document.getElementById("fname").value;
-            let lastName = document.getElementById("lname").value;
-            let email = document.getElementById("email").value;
-            let dob = document.getElementById("dob").value;
-            console.log(firstName,lastName,email,dob);
-            
-
-            // Display the values in the paragraph below
-            document.getElementById("output").innerHTML =
-                "<b>First Name:</b> " + firstName + "<br>" +
-                "<b>Last Name:</b> " + lastName + "<br>" +
-                "<b>Email:</b> " + email + "<br>" +
-                "<b>Date of Birth:</b> " + dob;
-        }
-    </script>
 </head>
 
 <body>
 
-    
+<div class="login-box">
 
-    <div style="margin-left: auto; margin-right: auto;width: 300px;margin-top: auto;">
-        <h1>Login Page</h1> 
-        <p>First Name</p>
-        <input placeholder="FIrst Name" type="text" id="fname">
+<h1>Login Page</h1>
 
-        <p>Last Name</p>
-        <input placeholder="Last Name" type="text" id="lname">
+<p>First Name</p>
+<input type="text" id="fname" placeholder="First Name">
 
-        <p>Email</p>
-        <input placeholder="Email" type="email" id="email">
+<p>Last Name</p>
+<input type="text" id="lname" placeholder="Last Name">
 
-        <p>Date of Birth</p>
-        <input  type="date" id="dob">
-        <p>Password</p>
-        <input placeholder="Password" type="password" name="" id="">
+<p>Email</p>
+<input type="email" id="email" placeholder="Email">
 
-        <br><br>
+<p>Date of Birth</p>
+<input type="date" id="dob">
 
-        <button onclick="login()">Open Sim Sim</button>
-    </div>
+<p>Password</p>
+<input type="password" id="password" placeholder="Password">
 
-    <hr>
-    <p id="output"></p>
+<br><br>
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<hr>
+
+<p id="output"></p>
+
+<script>
+
+async function login(){
+
+    const firstName = document.getElementById("fname").value;
+    const lastName = document.getElementById("lname").value;
+    const email = document.getElementById("email").value;
+    const dob = document.getElementById("dob").value;
+    const password = document.getElementById("password").value;
+
+    const response = await fetch("/login",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            firstName,
+            lastName,
+            email,
+            dob,
+            password
+        })
+    });
+
+    const result = await response.json();
+
+    document.getElementById("output").innerHTML=result.message;
+
+    if(result.success){
+        alert("Login Successful");
+    }
+    else{
+        alert("Invalid Email or Password");
+    }
+
+}
+
+</script>
 
 </body>
+
 </html>
