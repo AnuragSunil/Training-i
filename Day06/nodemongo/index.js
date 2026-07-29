@@ -23,7 +23,9 @@
 | This should usually be the FIRST line because the rest of the program
 | may depend on these variables.
 */
-require("dotenv").config();
+require("dotenv").config({
+    path: path.join(__dirname, ".env"),
+});
 
 
 /*
